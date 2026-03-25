@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPlay – Gamifying Sustainable Living 🌍</title>
+  <meta name="description" content="Turn your daily eco-actions into real CO₂ impact. Track, earn points, compete and save the planet with EcoPlay's AI-powered sustainability platform.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ─── Navbar ─────────────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌱</div>
+      <span class="gradient-text">EcoPlay</span>
+    </a>
+
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="features.html"><i class="fas fa-star"></i> Features</a></li>
+      <li><a href="track.html"><i class="fas fa-map-marker-alt"></i> Track</a></li>
+      <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+      <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleThemeBtn()" title="Toggle theme" id="theme-btn">🌙</button>
+      <a href="auth.html" class="btn btn-primary btn-sm" id="navbar-login">
+        <i class="fas fa-leaf"></i> Get Started
+      </a>
+      <div class="user-badge hidden" id="navbar-user"></div>
+      <button class="btn btn-sm btn-danger hidden" id="navbar-logout" onclick="handleLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+      <button class="hamburger" onclick="toggleMobileNav()" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="features.html"><i class="fas fa-star"></i> Features</a>
+  <a href="track.html"><i class="fas fa-map-marker-alt"></i> Track Activity</a>
+  <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+  <a href="leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+  <hr style="border-color:var(--border);margin:8px 0">
+  <a href="auth.html" id="mobile-login"><i class="fas fa-leaf"></i> Get Started</a>
+</div>
+
+<!-- ─── Hero Section ────────────────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+
+      <div class="hero-content animate-fade-up">
+        <div class="hero-eyebrow">
+          <span class="pill pill-green">
+            <i class="fas fa-robot"></i> AI-Powered Platform
+          </span>
+        </div>
+        <h1 class="hero-title">
+          <span class="gradient-text">EcoPlay</span>: <br>Gamifying<br>Sustainable<br>Living 🌍
+        </h1>
+        <p class="hero-subtitle">
+          Turn your daily eco-actions into verified CO₂ impact. Track activities with GPS, earn green points, and compete with a global community of eco-warriors.
+        </p>
+        <div class="hero-actions">
+          <a href="auth.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-rocket"></i> Get Started Free
+          </a>
+          <a href="dashboard.html" class="btn btn-secondary btn-lg">
+            <i class="fas fa-chart-line"></i> View Dashboard
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num" id="stat-users">...</span>
+            <span class="hero-stat-lbl">Eco Warriors</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" id="stat-co2">... kg</span>
+            <span class="hero-stat-lbl">CO₂ Saved</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" id="stat-trees">...</span>
+            <span class="hero-stat-lbl">Trees Equivalent</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="hero-visual animate-fade-up delay-3" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="hero-card-float animate-float">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em">Your Impact Today</div>
+              <div style="font-size:1.8rem;font-weight:900;color:var(--primary)">+3.2 kg CO₂ saved</div>
+            </div>
+            <div style="font-size:2.5rem">🌱</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+            <div style="text-align:center;padding:10px;background:var(--bg-glass);border-radius:10px">
+              <div style="font-size:1.1rem;font-weight:800;color:var(--primary)">5.2km</div>
+              <div style="font-size:0.7rem;color:var(--text-muted)">🚴 Cycled</div>
+            </div>
+            <div style="text-align:center;padding:10px;background:var(--bg-glass);border-radius:10px">
+              <div style="font-size:1.1rem;font-weight:800;color:var(--secondary)">1.5kg</div>
+              <div style="font-size:0.7rem;color:var(--text-muted)">♻️ Recycled</div>
+            </div>
+            <div style="text-align:center;padding:10px;background:var(--bg-glass);border-radius:10px">
+              <div style="font-size:1.1rem;font-weight:800;color:var(--accent)">187 pts</div>
+              <div style="font-size:0.7rem;color:var(--text-muted)">🏆 Earned</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Daily Goal</span><span style="color:var(--primary)">80%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+          </div>
+          <div class="co2-equiv" style="margin-top:12px">
+            <span class="equiv-icon">🌳</span>
+            <span>= 0.15 trees worth of CO₂ absorbed today!</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="hero-card-float" style="padding:16px;text-align:center">
+            <div style="font-size:1.8rem;margin-bottom:4px">🔥</div>
+            <div style="font-size:1.4rem;font-weight:900;color:var(--accent)">12</div>
+            <div style="font-size:0.72rem;color:var(--text-muted)">Day Streak</div>
+          </div>
+          <div class="hero-card-float" style="padding:16px;text-align:center">
+            <div style="font-size:1.8rem;margin-bottom:4px">🤖</div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--primary)">AI Verified</div>
+            <div style="font-size:0.72rem;color:var(--text-muted)">GPS + QR</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);text-align:center;animation:float 2s ease-in-out infinite">
+    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px;letter-spacing:0.1em">SCROLL DOWN</div>
+    <i class="fas fa-chevron-down" style="color:var(--primary);font-size:1.1rem"></i>
+  </div>
+</section>
+
+<!-- ─── Live Stats Banner ────────────────────────────────────────────────────── -->
+<section class="section-sm" style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="grid grid-4">
+      <div class="stat-card reveal">
+        <span class="stat-icon">🌍</span>
+        <span class="stat-number gradient-text" id="total-co2">0</span>
+        <span class="stat-label">kg CO₂ Reduced Globally</span>
+      </div>
+      <div class="stat-card reveal delay-1">
+        <span class="stat-icon">🌳</span>
+        <span class="stat-number" style="color:var(--primary)" id="total-trees">0</span>
+        <span class="stat-label">Trees Equivalent Saved</span>
+      </div>
+      <div class="stat-card reveal delay-2">
+        <span class="stat-icon">👥</span>
+        <span class="stat-number" style="color:var(--secondary)" id="total-users">0</span>
+        <span class="stat-label">Active Eco Warriors</span>
+      </div>
+      <div class="stat-card reveal delay-3">
+        <span class="stat-icon">⚡</span>
+        <span class="stat-number" style="color:var(--accent)" id="total-activities">0</span>
+        <span class="stat-label">Verified Activities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── How It Works ────────────────────────────────────────────────────────── -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="pill pill-blue mb-2"><i class="fas fa-cogs"></i> How It Works</span>
+      <h2 class="section-title">Your Sustainability Journey</h2>
+      <p class="section-subtitle">Four simple steps to turn your daily actions into measurable climate impact</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card reveal" style="text-align:center;position:relative">
+        <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:0.9rem">1</div>
+        <div style="font-size:2.5rem;margin:20px 0 14px">📱</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">Track Activities</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Log cycling, recycling, and green transport using GPS & QR verification</p>
+      </div>
+      <div class="card reveal delay-1" style="text-align:center;position:relative">
+        <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:0.9rem">2</div>
+        <div style="font-size:2.5rem;margin:20px 0 14px">🧠</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">AI Calculates Impact</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Real CO₂ savings computed using verified emission factors & smart validation</p>
+      </div>
+      <div class="card reveal delay-2" style="text-align:center;position:relative">
+        <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:0.9rem">3</div>
+        <div style="font-size:2.5rem;margin:20px 0 14px">🏆</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">Earn Rewards</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Collect green points, unlock badges and maintain your daily streak</p>
+      </div>
+      <div class="card reveal delay-3" style="text-align:center;position:relative">
+        <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:0.9rem">4</div>
+        <div style="font-size:2.5rem;margin:20px 0 14px">🌍</div>
+        <h3 style="font-size:1rem;margin-bottom:8px">Compete & Share</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Climb the global leaderboard and inspire others in your community</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Core Features ───────────────────────────────────────────────────────── -->
+<section class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <span class="pill pill-green mb-2"><i class="fas fa-star"></i> Platform Features</span>
+      <h2 class="section-title">Everything You Need to <span class="gradient-text">Go Green</span></h2>
+      <p class="section-subtitle">A complete sustainability ecosystem powered by real data, AI intelligence, and gamification</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="feature-card reveal">
+        <div class="feature-icon feature-icon-green">🗺️</div>
+        <h3 class="feature-title">GPS Activity Tracking</h3>
+        <p class="feature-desc">Real-time GPS tracking for cycling and walking. Speed-based validation ensures no fake activities. Every km is verified before points are awarded.</p>
+        <div class="mt-2">
+          <span class="pill pill-green">🚴 Cycling</span>
+          <span class="pill pill-blue" style="margin-left:6px">🚶 Walking</span>
+        </div>
+      </div>
+      <div class="feature-card reveal delay-1">
+        <div class="feature-icon feature-icon-amber">📷</div>
+        <h3 class="feature-title">QR Recycling Verification</h3>
+        <p class="feature-desc">Scan product QR codes to verify recycling. Our database matches items to ensure only real recyclables earn points. Anti-fraud built in.</p>
+        <div class="mt-2">
+          <span class="pill pill-amber">♻️ Verified</span>
+        </div>
+      </div>
+      <div class="feature-card reveal delay-2">
+        <div class="feature-icon feature-icon-purple">🤖</div>
+        <h3 class="feature-title">AI Eco Assistant</h3>
+        <p class="feature-desc">Get personalized eco advice, weekly plans, and real-time insights from our AI chatbot. It learns your habits and suggests improvements.</p>
+        <div class="mt-2">
+          <span class="pill pill-blue">💬 Smart Chat</span>
+        </div>
+      </div>
+      <div class="feature-card reveal delay-1">
+        <div class="feature-icon feature-icon-green">📊</div>
+        <h3 class="feature-title">Real CO₂ Calculations</h3>
+        <p class="feature-desc">Every activity maps to verified emission factors. Cycling 1km = 0.21kg CO₂ saved. See your impact in trees, km car-free, and more.</p>
+        <div class="mt-2">
+          <span class="pill pill-green">🌳 Real Data</span>
+        </div>
+      </div>
+      <div class="feature-card reveal delay-2">
+        <div class="feature-icon feature-icon-amber">🔥</div>
+        <h3 class="feature-title">Streaks & Badges</h3>
+        <p class="feature-desc">Duolingo-style daily streaks keep you motivated. Unlock 8 achievement badges from Seedling to Eco Legend as you progress.</p>
+        <div class="mt-2">
+          <span class="pill pill-amber">🏅 Gamified</span>
+        </div>
+      </div>
+      <div class="feature-card reveal delay-3">
+        <div class="feature-icon feature-icon-blue">🏆</div>
+        <h3 class="feature-title">Live Leaderboard</h3>
+        <p class="feature-desc">Real-time global ranking powered by Firebase. Weekly, monthly and all-time filters. See how you compare with eco-warriors worldwide.</p>
+        <div class="mt-2">
+          <span class="pill pill-blue">⚡ Real-time</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="features.html" class="btn btn-outline btn-lg">
+        <i class="fas fa-arrow-right"></i> Explore All Features
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CO₂ Impact Explainer ─────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div class="reveal">
+        <span class="pill pill-green mb-3"><i class="fas fa-leaf"></i> Real Impact Numbers</span>
+        <h2 class="section-title">Every Action Has <span class="gradient-text">Real CO₂ Value</span></h2>
+        <p style="color:var(--text-muted);margin-bottom:32px;line-height:1.8">
+          We don't use random numbers. Every activity maps to scientifically verified CO₂ emission factors. Your impact is real, measurable, and meaningful.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="co2-equiv">
+            <span class="equiv-icon">🚴</span>
+            <div>
+              <strong>Cycling 1km</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted)">saves 0.21 kg CO₂ vs driving</div>
+            </div>
+            <div style="margin-left:auto;font-weight:800;color:var(--primary)">21 pts</div>
+          </div>
+          <div class="co2-equiv">
+            <span class="equiv-icon">🚌</span>
+            <div>
+              <strong>Bus ride 1km</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted)">saves 0.09 kg CO₂ vs car</div>
+            </div>
+            <div style="margin-left:auto;font-weight:800;color:var(--primary)">12 pts</div>
+          </div>
+          <div class="co2-equiv">
+            <span class="equiv-icon">♻️</span>
+            <div>
+              <strong>Recycling 1kg</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted)">saves 0.5 kg CO₂</div>
+            </div>
+            <div style="margin-left:auto;font-weight:800;color:var(--primary)">50 pts</div>
+          </div>
+          <div class="co2-equiv">
+            <span class="equiv-icon">💡</span>
+            <div>
+              <strong>Lights off 1hr</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted)">saves 0.055 kg CO₂</div>
+            </div>
+            <div style="margin-left:auto;font-weight:800;color:var(--primary)">5 pts</div>
+          </div>
+          <div class="co2-equiv">
+            <span class="equiv-icon">🥗</span>
+            <div>
+              <strong>Veg meal choice</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted)">saves 2.5 kg CO₂ vs beef</div>
+            </div>
+            <div style="margin-left:auto;font-weight:800;color:var(--primary)">25 pts</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:14px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);font-size:0.82rem;color:var(--text-muted)">
+          🌳 <strong style="color:var(--primary)">1 tree absorbs ≈ 21 kg CO₂/year.</strong> Your activities are translated into real tree equivalents!
+        </div>
+      </div>
+      <div class="reveal delay-2">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card" style="padding:24px">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">IF YOU CYCLE 5KM TODAY</div>
+            <div style="font-size:1.8rem;font-weight:900;color:var(--primary)">1.05 kg CO₂ saved</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);margin-top:6px">= 5 km less driven 🚗 = 0.05 trees 🌳 = 3 phone charges worth of emissions</div>
+            <div style="margin-top:12px;font-weight:700;color:var(--accent)">🏆 You'd earn 105 Green Points</div>
+          </div>
+          <div class="card" style="padding:24px">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">AI WEEKLY INSIGHT</div>
+            <div style="font-size:0.95rem;color:var(--text-primary);line-height:1.6">🧠 <em>"You saved <strong style="color:var(--primary)">18% more CO₂</strong> than last week! Keep up the cycling — you're on track to hit your monthly goal."</em></div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <span class="pill pill-green">📈 Improving</span>
+              <span class="pill pill-blue">🤖 AI Generated</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <a href="track.html" class="btn btn-primary" style="justify-content:center">
+              <i class="fas fa-play"></i> Start Tracking
+            </a>
+            <a href="dashboard.html" class="btn btn-secondary" style="justify-content:center">
+              <i class="fas fa-chart-bar"></i> My Stats
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Daily Challenges Preview ─────────────────────────────────────────────── -->
+<section class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <span class="pill pill-amber mb-2">🎯 Daily Challenges</span>
+      <h2 class="section-title">Today's Eco <span class="gradient-text-warm">Challenges</span></h2>
+      <p class="section-subtitle">New challenges every day. Complete them to earn bonus points and unlock achievements!</p>
+    </div>
+    <div class="grid grid-3" id="challenges-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── Achievements Preview ─────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="pill pill-amber mb-2">🏅 Achievements</span>
+      <h2 class="section-title">Earn <span class="gradient-text">Eco Badges</span></h2>
+      <p class="section-subtitle">8 unique achievement badges to collect as you grow your eco-impact</p>
+    </div>
+    <div class="badge-grid justify-center" style="justify-content:center;gap:20px" id="badges-preview">
+      <div class="badge-item earned"><div class="badge-icon">🌱</div><div class="badge-name">Seedling</div></div>
+      <div class="badge-item earned"><div class="badge-icon">🚴</div><div class="badge-name">First Ride</div></div>
+      <div class="badge-item earned"><div class="badge-icon">♻️</div><div class="badge-name">Recycler</div></div>
+      <div class="badge-item earned"><div class="badge-icon">🔥</div><div class="badge-name">Week Streak</div></div>
+      <div class="badge-item locked"><div class="badge-icon">🏆</div><div class="badge-name">Eco Champ</div></div>
+      <div class="badge-item locked"><div class="badge-icon">🌍</div><div class="badge-name">Planet Hero</div></div>
+      <div class="badge-item locked"><div class="badge-icon">🌟</div><div class="badge-name">Month Streak</div></div>
+      <div class="badge-item locked"><div class="badge-icon">👑</div><div class="badge-name">Eco Legend</div></div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="dashboard.html" class="btn btn-primary">
+        <i class="fas fa-medal"></i> View My Badges
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── AI Verification Banner ───────────────────────────────────────────────── -->
+<section class="section-sm" style="background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(14,165,233,0.08));border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div style="text-align:center;max-width:700px;margin:0 auto" class="reveal">
+      <div style="font-size:2.5rem;margin-bottom:12px">🔐</div>
+      <h2 style="font-size:1.8rem;font-weight:900;margin-bottom:14px">
+        <span class="gradient-text">"EcoPlay verifies your impact</span> — no fake actions, only real change."
+      </h2>
+      <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.8;margin-bottom:28px">
+        Most platforms rely on manual input, which can be faked. EcoPlay solves this by integrating
+        <strong style="color:var(--primary)">GPS tracking</strong>, <strong style="color:var(--secondary)">QR verification</strong>,
+        and <strong style="color:var(--accent)">speed-based validation algorithms</strong> to ensure every action is real and measurable.
+      </p>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--primary)">
+          <i class="fas fa-map-marker-alt"></i> GPS Tracking
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--secondary)">
+          <i class="fas fa-qrcode"></i> QR Verification
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--accent)">
+          <i class="fas fa-brain"></i> Smart Validation
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--primary)">
+          <i class="fas fa-shield-alt"></i> Anti-Cheat System
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Testimonials ─────────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="pill pill-blue mb-2">💬 Community</span>
+      <h2 class="section-title">What Eco-Warriors Say</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">"EcoPlay completely changed how I commute! I used to drive everywhere, now I track my bike rides and it's addictive seeing the CO₂ savings add up in real-time."</p>
+        <div class="testimonial-author">
+          <div class="t-avatar">P</div>
+          <div>
+            <div class="t-name">Priya Sharma</div>
+            <div class="t-role">🏆 #1 Leaderboard • 4,280 pts</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal delay-1">
+        <p class="testimonial-text">"The QR recycling scanner is brilliant! I never realized how much impact my daily recycling had until I saw the CO₂ numbers. My 21-day streak is my personal record!"</p>
+        <div class="testimonial-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,var(--secondary),var(--primary))">A</div>
+          <div>
+            <div class="t-name">Arjun Mehta</div>
+            <div class="t-role">♻️ Recycler Pro • 3,760 pts</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal delay-2">
+        <p class="testimonial-text">"The AI chatbot gives incredibly personalized advice. It noticed I was saving more CO₂ through transport than diet, and suggested the right challenges to balance both!"</p>
+        <div class="testimonial-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,var(--accent),var(--primary))">S</div>
+          <div>
+            <div class="t-name">Sneha Reddy</div>
+            <div class="t-role">🤖 AI Fan • 3,120 pts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA Section ──────────────────────────────────────────────────────────── -->
+<section class="section-sm" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div style="text-align:center;padding:48px 24px;background:linear-gradient(135deg,rgba(34,197,94,0.1),rgba(14,165,233,0.1));border:1px solid var(--border);border-radius:var(--radius-xl)" class="reveal">
+      <div style="font-size:2.5rem;margin-bottom:16px">🚀</div>
+      <h2 style="font-size:2rem;font-weight:900;margin-bottom:12px">Ready to <span class="gradient-text">Save the Planet</span>?</h2>
+      <p style="color:var(--text-muted);font-size:1rem;max-width:500px;margin:0 auto 28px">Join eco-warriors already tracking their real impact. It's free, fun, and actually makes a difference.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="auth.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-leaf"></i> Join EcoPlay Free
+        </a>
+        <a href="about.html" class="btn btn-secondary btn-lg">
+          <i class="fas fa-info-circle"></i> Learn More
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ───────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="grid grid-4" style="gap:40px">
+      <div>
+        <div class="footer-brand">
+          <div class="brand-icon" style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:1rem">🌱</div>
+          EcoPlay
+        </div>
+        <p class="footer-desc">Gamifying sustainable living. Turn daily eco-actions into real CO₂ impact with AI-powered verification.</p>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <a href="#" style="color:var(--text-muted);font-size:1.1rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-twitter"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1.1rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1.1rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-github"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1.1rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="track.html">🗺️ Track Activities</a></li>
+          <li><a href="dashboard.html">📊 Dashboard</a></li>
+          <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+          <li><a href="features.html">⭐ All Features</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">ℹ️ About EcoPlay</a></li>
+          <li><a href="contact.html">📬 Contact Us</a></li>
+          <li><a href="contact.html">👥 Our Team</a></li>
+          <li><a href="#">📖 Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Real CO₂ Facts</h4>
+        <ul>
+          <li><a href="#">🚴 1km cycling = 0.21kg saved</a></li>
+          <li><a href="#">♻️ 1kg recycled = 0.5kg CO₂</a></li>
+          <li><a href="#">🌳 1 tree = 21kg CO₂/yr</a></li>
+          <li><a href="#">💡 1hr lights off = 0.055kg</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 EcoPlay by Team DharaSetu. Making sustainability addictive. 🌱</span>
+      <span>Built with ❤️ for a greener planet</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── AI Chatbot ────────────────────────────────────────────────────────────── -->
+<button class="chatbot-fab" onclick="toggleChatbot()" id="chatbot-fab" title="Ask EcoBot">🤖</button>
+<div class="chatbot-panel" id="chatbot-panel">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar">🤖</div>
+    <div>
+      <div class="chatbot-name">EcoBot AI</div>
+      <div class="chatbot-status">● Online · Eco Assistant</div>
+    </div>
+    <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages"></div>
+  <div class="chat-suggestions" id="chat-suggestions">
+    <span class="chat-chip" onclick="sendChip('CO2 tips')">🌍 CO₂ tips</span>
+    <span class="chat-chip" onclick="sendChip('cycling impact')">🚴 Cycling</span>
+    <span class="chat-chip" onclick="sendChip('how to recycle')">♻️ Recycling</span>
+    <span class="chat-chip" onclick="sendChip('earn more points')">🏆 Points</span>
+  </div>
+  <div class="chatbot-input-area">
+    <input type="text" id="chatbot-input" placeholder="Ask EcoBot anything..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+    <button class="chatbot-send" onclick="sendChatMessage()">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ─── Toast Container ──────────────────────────────────────────────────────── -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ─── Scripts ──────────────────────────────────────────────────────────────── -->
+<script type="module">
+  import { initTheme, toggleTheme, initScrollReveal, initFloatingLeaves,
+           getAIResponse, showToast, animateCounter, getDailyChallenges,
+           getGlobalStats, updateNavbarAuth } from './js/app.js';
+  import { onAuthChange, signOutUser } from './js/db.js';
+
+  // Theme
+  window.currentTheme = initTheme();
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) themeBtn.textContent = window.currentTheme === 'dark' ? '🌙' : '☀️';
+
+  window.toggleThemeBtn = () => {
+    const t = toggleTheme();
+    themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
+  };
+
+  // Auth state
+  onAuthChange(user => {
+    updateNavbarAuth(user);
+    window._currentUser = user;
+  });
+
+  window.handleLogout = async () => {
+    await signOutUser();
+  };
+
+  // Floating leaves
+  initFloatingLeaves();
+
+  // Scroll reveal
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(initScrollReveal, 100);
+  });
+  window.addEventListener('scroll', initScrollReveal);
+
+  // Load global stats with animation
+  async function loadStats() {
+    try {
+      const stats = await getGlobalStats();
+      const co2El = document.getElementById('total-co2');
+      const treesEl = document.getElementById('total-trees');
+      const usersEl = document.getElementById('total-users');
+      const actsEl = document.getElementById('total-activities');
+
+      if (co2El) animateCounter(co2El, 0, stats.totalCO2Saved, 2500, 1);
+      if (treesEl) animateCounter(treesEl, 0, stats.treesEquivalent, 2000);
+      if (usersEl) animateCounter(usersEl, 0, stats.totalUsers, 2200);
+      if (actsEl) animateCounter(actsEl, 0, stats.totalActivities, 2800);
+
+      // Hero stats
+      document.getElementById('stat-users').textContent = stats.totalUsers.toLocaleString();
+      document.getElementById('stat-co2').textContent = stats.totalCO2Saved.toFixed(0) + ' kg';
+      document.getElementById('stat-trees').textContent = stats.treesEquivalent;
+    } catch(e) {
+      console.warn('Stats load error:', e);
+    }
+  }
+  loadStats();
+
+  // Daily challenges
+  function renderChallenges() {
+    const challenges = getDailyChallenges();
+    const grid = document.getElementById('challenges-grid');
+    if (!grid) return;
+    grid.innerHTML = challenges.map(c => `
+      <div class="challenge-card reveal">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span style="font-size:1.8rem">${c.emoji}</span>
+          <div>
+            <div class="challenge-title">${c.title}</div>
+            <div class="challenge-desc">${c.desc}</div>
+          </div>
+        </div>
+        <div class="progress-wrap" style="margin-bottom:10px">
+          <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="challenge-reward">🏆 +${c.reward} pts</span>
+          <a href="track.html" class="btn btn-primary btn-sm">Start</a>
+        </div>
+      </div>
+    `).join('');
+    setTimeout(initScrollReveal, 100);
+  }
+  renderChallenges();
+
+  // Mobile nav toggle
+  window.toggleMobileNav = () => {
+    const nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('open');
+  };
+
+  // ── Chatbot ──
+  let chatOpen = false;
+  const chatMessages = [];
+
+  window.toggleChatbot = () => {
+    chatOpen = !chatOpen;
+    const panel = document.getElementById('chatbot-panel');
+    panel.classList.toggle('open', chatOpen);
+    if (chatOpen && chatMessages.length === 0) {
+      addBotMessage("🌱 Hey there! I'm **EcoBot**, your AI sustainability assistant! 🤖\n\nAsk me about CO₂ tips, cycling impact, recycling, or how to earn more green points!\n\n*What would you like to know?*");
+    }
+  };
+
+  function addBotMessage(text) {
+    chatMessages.push({ role: 'bot', text });
+    renderMessages();
+  }
+
+  function addUserMessage(text) {
+    chatMessages.push({ role: 'user', text });
+    renderMessages();
+  }
+
+  function renderMessages() {
+    const container = document.getElementById('chatbot-messages');
+    container.innerHTML = chatMessages.map(m => {
+      const formatted = m.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      return `<div class="chat-msg ${m.role}">${formatted}</div>`;
+    }).join('');
+    container.scrollTop = container.scrollHeight;
+  }
+
+  window.sendChatMessage = () => {
+    const input = document.getElementById('chatbot-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    addUserMessage(text);
+    setTimeout(() => {
+      const response = getAIResponse(text);
+      addBotMessage(response);
+    }, 600 + Math.random() * 400);
+  };
+
+  window.sendChip = (text) => {
+    const input = document.getElementById('chatbot-input');
+    input.value = text;
+    sendChatMessage();
+    document.getElementById('chat-suggestions').style.display = 'none';
+  };
+
+  // Close mobile nav on outside click
+  document.addEventListener('click', e => {
+    const nav = document.getElementById('mobile-nav');
+    const hamburger = document.getElementById('hamburger');
+    if (nav?.classList.contains('open') && !nav.contains(e.target) && !hamburger.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+
+</script>
+</body>
+</html>

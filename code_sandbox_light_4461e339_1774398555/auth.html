@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup – EcoPlay 🌱</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌱</div>
+      <span class="gradient-text">EcoPlay</span>
+    </a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleThemeBtn()" id="theme-btn">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div style="width:100%;max-width:440px">
+
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">🌱</div>
+        <h1 style="font-size:1.5rem;font-weight:900;margin-bottom:4px">Join <span class="gradient-text">EcoPlay</span></h1>
+        <p style="color:var(--text-muted);font-size:0.85rem">Track real eco-actions. Earn real green points.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Alert -->
+      <div id="auth-alert" class="hidden" style="margin-bottom:14px"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">📧 Email Address</label>
+          <input type="email" class="form-control" id="login-email" placeholder="your@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">🔑 Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-control" id="login-password" placeholder="Your password" required minlength="6" autocomplete="current-password">
+            <button type="button" class="pwd-toggle" onclick="togglePwd('login-password',this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full" id="login-btn" style="justify-content:center;height:46px">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:14px">
+          No account? <button type="button" onclick="switchTab('signup')" style="background:none;border:none;color:var(--primary);cursor:pointer;font-weight:700">Sign up free →</button>
+        </p>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signup-form" class="hidden" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label">👤 Full Name</label>
+          <input type="text" class="form-control" id="signup-name" placeholder="Your full name" required minlength="2" autocomplete="name">
+          <div class="form-error hidden" id="name-error"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">📧 Email Address</label>
+          <input type="email" class="form-control" id="signup-email" placeholder="your@email.com" required autocomplete="email">
+          <div class="form-error hidden" id="email-error"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">🔑 Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-control" id="signup-password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password" oninput="showStrength(this.value)">
+            <button type="button" class="pwd-toggle" onclick="togglePwd('signup-password',this)"><i class="fas fa-eye"></i></button>
+          </div>
+          <div id="pwd-strength"></div>
+          <div class="form-error hidden" id="pwd-error"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">🔑 Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-control" id="signup-confirm" placeholder="Re-enter password" required autocomplete="new-password">
+            <button type="button" class="pwd-toggle" onclick="togglePwd('signup-confirm',this)"><i class="fas fa-eye"></i></button>
+          </div>
+          <div class="form-error hidden" id="confirm-error"></div>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+            <input type="checkbox" id="terms-check" required style="margin-top:3px;accent-color:var(--primary)">
+            I agree to the Terms of Service and commit to honest eco-activity reporting.
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary w-full" id="signup-btn" style="justify-content:center;height:46px">
+          <i class="fas fa-leaf"></i> Create My EcoPlay Account
+        </button>
+        <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:14px">
+          Have an account? <button type="button" onclick="switchTab('login')" style="background:none;border:none;color:var(--primary);cursor:pointer;font-weight:700">Sign in →</button>
+        </p>
+      </form>
+
+      <div class="divider"></div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;gap:10px;font-size:0.82rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> Real GPS-verified activity tracking</div>
+        <div style="display:flex;gap:10px;font-size:0.82rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> Live CO₂ calculations using real constants</div>
+        <div style="display:flex;gap:10px;font-size:0.82rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> Your progress stored in real cloud database</div>
+        <div style="display:flex;gap:10px;font-size:0.82rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> Live global leaderboard — free forever</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:16px;font-size:0.78rem;color:var(--text-muted)">
+      🔒 Passwords hashed with SHA-256. Data stored in secure cloud database.
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script type="module">
+  import { showToast } from './js/app.js';
+  import { signUpUser, signInUser, onAuthChange } from './js/db.js';
+
+  // Theme
+  const saved = localStorage.getItem('ecoplay_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('theme-btn').textContent = saved === 'dark' ? '🌙' : '☀️';
+  window.toggleThemeBtn = () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('ecoplay_theme', next);
+    document.getElementById('theme-btn').textContent = next === 'dark' ? '🌙' : '☀️';
+  };
+
+  // Redirect if already logged in
+  onAuthChange(user => { if (user) window.location.href = 'dashboard.html'; });
+
+  // Tab switch
+  window.switchTab = (tab) => {
+    document.getElementById('auth-alert').className = 'hidden';
+    const isLogin = tab === 'login';
+    document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+    document.getElementById('signup-form').classList.toggle('hidden', isLogin);
+    document.getElementById('tab-login').classList.toggle('active', isLogin);
+    document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+  };
+
+  // Password toggle
+  window.togglePwd = (id, btn) => {
+    const el = document.getElementById(id);
+    el.type = el.type === 'password' ? 'text' : 'password';
+    btn.innerHTML = el.type === 'text' ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+  };
+
+  // Password strength meter
+  window.showStrength = (val) => {
+    const el = document.getElementById('pwd-strength');
+    if (!val) { el.innerHTML = ''; return; }
+    const score = [/[A-Z]/.test(val), /[a-z]/.test(val), /[0-9]/.test(val), /[^A-Za-z0-9]/.test(val)].filter(Boolean).length;
+    const level = val.length >= 12 && score >= 3 ? 'strong' : val.length >= 8 && score >= 2 ? 'medium' : 'weak';
+    const colors = { weak: '#ef4444', medium: '#f59e0b', strong: '#22c55e' };
+    const widths  = { weak: '33%', medium: '66%', strong: '100%' };
+    el.innerHTML = `<div style="display:flex;align-items:center;gap:8px;margin-top:5px">
+      <div style="flex:1;height:4px;background:var(--bg-card);border-radius:2px;overflow:hidden">
+        <div style="height:100%;width:${widths[level]};background:${colors[level]};border-radius:2px;transition:width 0.3s"></div>
+      </div>
+      <span style="font-size:0.72rem;color:${colors[level]};font-weight:700">${level.charAt(0).toUpperCase()+level.slice(1)}</span>
+    </div>`;
+  };
+
+  function showAlert(msg, type = 'error') {
+    const el = document.getElementById('auth-alert');
+    el.className = `alert alert-${type}`;
+    el.innerHTML = `<i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i><div>${msg}</div>`;
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function clearErrors() {
+    ['name-error','email-error','pwd-error','confirm-error'].forEach(id => {
+      const e = document.getElementById(id);
+      if (e) { e.classList.add('hidden'); e.textContent = ''; }
+    });
+  }
+
+  function showErr(id, msg) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = msg; el.classList.remove('hidden'); }
+  }
+
+  // ── LOGIN ──
+  window.handleLogin = async (e) => {
+    e.preventDefault();
+    const email    = document.getElementById('login-email').value.trim().toLowerCase();
+    const password = document.getElementById('login-password').value;
+    const btn = document.getElementById('login-btn');
+
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0 auto"></div>';
+
+    try {
+      await signInUser(email, password);
+      showAlert('Welcome back! Redirecting to your dashboard…', 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+      showAlert(err.message || 'Login failed. Please check your credentials.');
+    }
+  };
+
+  // ── SIGNUP ──
+  window.handleSignup = async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const name     = document.getElementById('signup-name').value.trim();
+    const email    = document.getElementById('signup-email').value.trim().toLowerCase();
+    const password = document.getElementById('signup-password').value;
+    const confirm  = document.getElementById('signup-confirm').value;
+    const terms    = document.getElementById('terms-check').checked;
+
+    let hasErr = false;
+    if (name.length < 2)      { showErr('name-error',    'Name must be at least 2 characters.'); hasErr = true; }
+    if (!email.includes('@')) { showErr('email-error',   'Please enter a valid email address.'); hasErr = true; }
+    if (password.length < 6)  { showErr('pwd-error',     'Password must be at least 6 characters.'); hasErr = true; }
+    if (password !== confirm)  { showErr('confirm-error', 'Passwords do not match.'); hasErr = true; }
+    if (!terms) { showAlert('Please accept the Terms of Service.'); return; }
+    if (hasErr) return;
+
+    const btn = document.getElementById('signup-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0 auto"></div>';
+
+    try {
+      await signUpUser(name, email, password);
+      showAlert(`Account created! Welcome, ${name}! Redirecting…`, 'success');
+      showToast('🎉 Welcome to EcoPlay!', `Hi ${name}! Your eco-journey starts now!`, 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-leaf"></i> Create My EcoPlay Account';
+      showAlert(err.message || 'Registration failed. Please try again.');
+    }
+  };
+</script>
+</body>
+</html>

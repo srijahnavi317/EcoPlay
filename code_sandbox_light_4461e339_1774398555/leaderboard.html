@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard – EcoPlay 🏆</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌱</div>
+      <span class="gradient-text">EcoPlay</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="track.html"><i class="fas fa-map-marker-alt"></i> Track</a></li>
+      <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="leaderboard.html" class="active"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+      <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleThemeBtn()" id="theme-btn">🌙</button>
+      <a href="auth.html" class="btn btn-primary btn-sm hidden" id="navbar-login"><i class="fas fa-leaf"></i> Join Now</a>
+      <div class="user-badge hidden" id="navbar-user"></div>
+      <button class="btn btn-sm btn-danger hidden" id="navbar-logout" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i></button>
+      <button class="hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="track.html"><i class="fas fa-map-marker-alt"></i> Track</a>
+  <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+  <a href="leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <span class="pill pill-amber mb-3">🏆 Real-Time Rankings</span>
+    <h1>Global <span class="gradient-text">Leaderboard</span></h1>
+    <p>Live rankings of our top eco-warriors worldwide. Updated in real-time from the EcoPlay database. Compete and inspire others!</p>
+  </div>
+</div>
+
+<div class="container" style="padding-bottom:80px">
+  <div style="display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start">
+
+    <!-- Main Leaderboard -->
+    <div>
+      <!-- Filters -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div class="tab-nav" style="margin-bottom:0;flex:1;min-width:200px">
+          <button class="tab-btn active" id="filter-global" onclick="setFilter('global')">🌍 Global</button>
+          <button class="tab-btn" id="filter-weekly" onclick="setFilter('weekly')">📅 Weekly</button>
+          <button class="tab-btn" id="filter-monthly" onclick="setFilter('monthly')">🗓️ Monthly</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="live-indicator" style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--primary)">
+            <span style="width:8px;height:8px;background:var(--primary);border-radius:50%;animation:pulseGlow 2s infinite"></span>
+            Live
+          </span>
+          <button class="btn btn-secondary btn-sm" onclick="refreshLeaderboard()" id="refresh-btn">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Top 3 Podium -->
+      <div id="podium" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Loading -->
+      <div id="lb-loading" style="text-align:center;padding:32px;color:var(--text-muted)">
+        <div class="spinner" style="margin:0 auto 16px"></div>
+        <div>Loading leaderboard...</div>
+      </div>
+
+      <!-- Leaderboard List (4th onwards) -->
+      <div id="lb-list"></div>
+
+      <!-- My Rank Card -->
+      <div id="my-rank-card" class="hidden" style="margin-top:16px">
+        <div style="text-align:center;padding:8px;color:var(--text-muted);font-size:0.8rem;margin-bottom:8px">─── Your Position ───</div>
+        <div id="my-rank-row"></div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div>
+      <!-- Stats -->
+      <div class="card" style="padding:24px;margin-bottom:20px">
+        <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:16px">📊 Community Stats</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.85rem;color:var(--text-muted)">👥 Total Warriors</span>
+            <strong id="lb-total-users" style="color:var(--primary)">—</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.85rem;color:var(--text-muted)">🌍 Total CO₂ Saved</span>
+            <strong id="lb-total-co2" style="color:var(--secondary)">—</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.85rem;color:var(--text-muted)">🌳 Trees Equivalent</span>
+            <strong id="lb-total-trees" style="color:var(--primary)">—</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.85rem;color:var(--text-muted)">⚡ Activities Today</span>
+            <strong id="lb-today-acts" style="color:var(--accent)">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Achievers by Category -->
+      <div class="card" style="padding:24px;margin-bottom:20px">
+        <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:16px">🥇 Category Leaders</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg-glass);border-radius:var(--radius-md)">
+            <span style="font-size:1.2rem">🚴</span>
+            <div style="flex:1">
+              <div style="font-size:0.82rem;font-weight:700">Best Cyclist</div>
+              <div id="best-cyclist" style="font-size:0.75rem;color:var(--text-muted)">Loading...</div>
+            </div>
+            <span class="pill pill-green" style="font-size:0.7rem">🥇</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg-glass);border-radius:var(--radius-md)">
+            <span style="font-size:1.2rem">♻️</span>
+            <div style="flex:1">
+              <div style="font-size:0.82rem;font-weight:700">Top Recycler</div>
+              <div id="best-recycler" style="font-size:0.75rem;color:var(--text-muted)">Loading...</div>
+            </div>
+            <span class="pill pill-amber" style="font-size:0.7rem">🥇</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg-glass);border-radius:var(--radius-md)">
+            <span style="font-size:1.2rem">🔥</span>
+            <div style="flex:1">
+              <div style="font-size:0.82rem;font-weight:700">Longest Streak</div>
+              <div id="best-streaker" style="font-size:0.75rem;color:var(--text-muted)">Loading...</div>
+            </div>
+            <span class="pill pill-blue" style="font-size:0.7rem">🥇</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:14px">🚀 Climb the Ranks</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px">Log more activities to earn points and move up!</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <a href="track.html" class="btn btn-primary btn-sm" style="justify-content:center"><i class="fas fa-bicycle"></i> Log Cycling (+21/km)</a>
+          <a href="track.html" class="btn btn-secondary btn-sm" style="justify-content:center"><i class="fas fa-recycle"></i> Log Recycling (+50/kg)</a>
+          <a href="track.html" class="btn btn-secondary btn-sm" style="justify-content:center"><i class="fas fa-bus"></i> Log Transport (+12/km)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer style="padding:32px 0;border-top:1px solid var(--border);background:var(--bg-secondary)">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2024 EcoPlay by Team DharaSetu 🌱</span>
+      <div style="display:flex;gap:20px">
+        <a href="index.html" style="color:var(--text-muted);font-size:0.82rem">Home</a>
+        <a href="dashboard.html" style="color:var(--text-muted);font-size:0.82rem">Dashboard</a>
+        <a href="contact.html" style="color:var(--text-muted);font-size:0.82rem">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script type="module">
+  import { initTheme, toggleTheme, getLevelInfo, getCO2Equivalents, showToast,
+           getGlobalStats, updateNavbarAuth } from './js/app.js';
+  import { onAuthChange, listenLeaderboard, getUserProfile, signOutUser } from './js/db.js';
+
+  window.currentTheme = initTheme();
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) themeBtn.textContent = window.currentTheme === 'dark' ? '🌙' : '☀️';
+  window.toggleThemeBtn = () => { const t = toggleTheme(); themeBtn.textContent = t === 'dark' ? '🌙' : '☀️'; };
+  window.handleLogout = async () => signOutUser();
+  window.toggleMobileNav = () => document.getElementById('mobile-nav').classList.toggle('open');
+
+  let currentUser = null;
+  let leaderboardData = [];
+  let currentFilter = 'global';
+  let unsubscribe = null;
+
+  onAuthChange(async user => {
+    updateNavbarAuth(user);
+    currentUser = user;
+    loadLeaderboard();
+    loadStats();
+  });
+
+  async function loadStats() {
+    try {
+      const stats = await getGlobalStats();
+      document.getElementById('lb-total-users').textContent = (stats.totalUsers || 0).toLocaleString();
+      document.getElementById('lb-total-co2').textContent = (stats.totalCO2Saved || 0).toFixed(1) + ' kg';
+      document.getElementById('lb-total-trees').textContent = Math.floor((stats.totalCO2Saved || 0) / 21);
+      document.getElementById('lb-today-acts').textContent = (stats.totalActivities || 0).toLocaleString();
+    } catch(e) {
+      console.warn('Stats load error:', e);
+    }
+  }
+
+  async function loadCategoryLeaders(data) {
+    // Best cyclist — most cycling distance from activities
+    try {
+      const allActs = await (await fetch('tables/eco_activities?limit=200')).json();
+      const acts = allActs.data || [];
+
+      // Best cyclist by total distance
+      const cyclingByUser = {};
+      acts.filter(a => a.type === 'cycling').forEach(a => {
+        cyclingByUser[a.userId] = (cyclingByUser[a.userId] || 0) + (a.distance || 0);
+      });
+      const topCyclistId = Object.entries(cyclingByUser).sort((x,y) => y[1]-x[1])[0];
+      if (topCyclistId) {
+        const user = data.find(u => u.id === topCyclistId[0]);
+        document.getElementById('best-cyclist').textContent = `${user?.name || 'Unknown'} • ${topCyclistId[1].toFixed(1)} km`;
+      } else {
+        document.getElementById('best-cyclist').textContent = 'No data yet';
+      }
+
+      // Best recycler by total weight
+      const recycleByUser = {};
+      acts.filter(a => a.type === 'recycling').forEach(a => {
+        recycleByUser[a.userId] = (recycleByUser[a.userId] || 0) + (a.weight || 0);
+      });
+      const topRecyclerId = Object.entries(recycleByUser).sort((x,y) => y[1]-x[1])[0];
+      if (topRecyclerId) {
+        const user = data.find(u => u.id === topRecyclerId[0]);
+        document.getElementById('best-recycler').textContent = `${user?.name || 'Unknown'} • ${topRecyclerId[1].toFixed(1)} kg`;
+      } else {
+        document.getElementById('best-recycler').textContent = 'No data yet';
+      }
+
+      // Longest streak
+      if (data.length > 0) {
+        const topStreaker = [...data].sort((a,b) => (b.longestStreak||b.streak||0)-(a.longestStreak||a.streak||0))[0];
+        document.getElementById('best-streaker').textContent = `${topStreaker.name} • ${topStreaker.longestStreak || topStreaker.streak || 0} days`;
+      } else {
+        document.getElementById('best-streaker').textContent = 'No data yet';
+      }
+    } catch(e) {
+      console.warn('Category leaders error:', e);
+    }
+  }
+
+  function loadLeaderboard() {
+    document.getElementById('lb-loading').style.display = 'block';
+    if (unsubscribe) unsubscribe();
+
+    unsubscribe = listenLeaderboard((data) => {
+      leaderboardData = data;
+      document.getElementById('lb-loading').style.display = 'none';
+      renderLeaderboard(data);
+      loadCategoryLeaders(data);
+    });
+  }
+
+  function renderLeaderboard(data) {
+    renderPodium(data.slice(0, 3));
+    renderList(data.slice(3));
+    renderMyRank(data);
+  }
+
+  function renderPodium(top3) {
+    const podium = document.getElementById('podium');
+    const order = [1, 0, 2]; // 2nd, 1st, 3rd for visual podium effect
+    const heights = ['120px', '150px', '100px'];
+    const medals = ['🥈', '🥇', '🥉'];
+    const colors = ['rgba(156,163,175,0.1)', 'rgba(234,179,8,0.1)', 'rgba(180,83,9,0.1)'];
+    const borderColors = ['rgba(156,163,175,0.3)', 'rgba(234,179,8,0.4)', 'rgba(180,83,9,0.3)'];
+
+    podium.innerHTML = order.map((i, vi) => {
+      const user = top3[i];
+      if (!user) return '';
+      const levelInfo = getLevelInfo(user.greenPoints || 0);
+      const initials = (user.name || 'U').split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+      return `
+        <div style="display:flex;flex-direction:column;align-items:center;padding:20px;background:${colors[vi]};border:1px solid ${borderColors[vi]};border-radius:var(--radius-xl);transition:transform 0.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+          <div style="font-size:2rem;margin-bottom:6px">${medals[vi]}</div>
+          <div style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1rem;margin-bottom:8px;border:2px solid ${borderColors[vi]}">${initials}</div>
+          <div style="font-weight:800;font-size:0.9rem;text-align:center;margin-bottom:2px">${user.name || 'Unknown'}</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:8px">${levelInfo.emoji} ${levelInfo.name}</div>
+          <div style="font-size:1.2rem;font-weight:900;color:var(--primary)">${(user.greenPoints || 0).toLocaleString()}</div>
+          <div style="font-size:0.7rem;color:var(--text-muted)">pts</div>
+          <div style="margin-top:6px;font-size:0.72rem;color:var(--secondary)">🌍 ${(user.totalCO2Saved||0).toFixed(1)} kg CO₂</div>
+          ${user.streak > 0 ? `<div style="font-size:0.72rem;color:var(--accent);margin-top:2px">🔥 ${user.streak} day streak</div>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  function renderList(users) {
+    const container = document.getElementById('lb-list');
+    if (!users.length) { container.innerHTML = ''; return; }
+
+    container.innerHTML = users.map((user, i) => {
+      const rank = i + 4;
+      const initials = (user.name || 'U').split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+      const levelInfo = getLevelInfo(user.greenPoints || 0);
+      const isCurrentUser = currentUser && (user.uid === currentUser.uid || user.email === currentUser.email);
+
+      return `
+        <div class="leaderboard-row ${isCurrentUser ? '' : ''}" style="${isCurrentUser ? 'border-color:rgba(34,197,94,0.5);background:rgba(34,197,94,0.04)' : ''}">
+          <div class="rank-badge rank-other">${rank}</div>
+          <div class="lb-avatar">${initials}</div>
+          <div style="flex:1">
+            <div class="lb-name">${user.name || 'Unknown'} ${isCurrentUser ? '<span style="color:var(--primary);font-size:0.75rem">(You)</span>' : ''}</div>
+            <div class="lb-sub">${levelInfo.emoji} ${levelInfo.name} • 🌍 ${(user.totalCO2Saved||0).toFixed(1)} kg CO₂ • 🔥 ${user.streak||0} day streak</div>
+          </div>
+          <div class="lb-points">
+            ${(user.greenPoints || 0).toLocaleString()}
+            <small>green pts</small>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderMyRank(data) {
+    if (!currentUser) return;
+    const myIndex = data.findIndex(u => u.uid === currentUser.uid);
+    if (myIndex >= 0) {
+      const user = data[myIndex];
+      const rank = myIndex + 1;
+      const initials = (user.name || 'U').slice(0,2).toUpperCase();
+      const levelInfo = getLevelInfo(user.greenPoints || 0);
+      const card = document.getElementById('my-rank-card');
+      card.classList.remove('hidden');
+      document.getElementById('my-rank-row').innerHTML = `
+        <div class="leaderboard-row" style="border-color:rgba(34,197,94,0.5);background:rgba(34,197,94,0.06)">
+          <div class="rank-badge ${rank <= 3 ? 'rank-'+rank : 'rank-other'}">${rank}</div>
+          <div class="lb-avatar">${initials}</div>
+          <div style="flex:1">
+            <div class="lb-name">${user.name} <span style="color:var(--primary);font-size:0.75rem">(You)</span></div>
+            <div class="lb-sub">${levelInfo.emoji} ${levelInfo.name}</div>
+          </div>
+          <div class="lb-points">${(user.greenPoints || 0).toLocaleString()}<small>green pts</small></div>
+        </div>`;
+    }
+  }
+
+  window.setFilter = async (filter) => {
+    currentFilter = filter;
+    ['global','weekly','monthly'].forEach(f => {
+      document.getElementById('filter-'+f).classList.toggle('active', f === filter);
+    });
+
+    // For weekly/monthly, filter activities by date range
+    if (filter === 'global') {
+      renderLeaderboard(leaderboardData);
+      return;
+    }
+
+    try {
+      document.getElementById('lb-loading').style.display = 'block';
+      const daysBack = filter === 'weekly' ? 7 : 30;
+      const cutoff = new Date(Date.now() - daysBack * 86400000).toISOString();
+
+      // Fetch all activities within the period
+      const res = await fetch('tables/eco_activities?limit=500');
+      const json = await res.json();
+      const recentActs = (json.data || []).filter(a => (a.loggedAt || a.created_at) >= cutoff);
+
+      // Aggregate points per user in period
+      const pointsMap = {};
+      const co2Map = {};
+      recentActs.forEach(a => {
+        pointsMap[a.userId] = (pointsMap[a.userId] || 0) + (a.points || 0);
+        co2Map[a.userId]    = (co2Map[a.userId] || 0) + (a.co2Saved || 0);
+      });
+
+      // Build filtered leaderboard from real users
+      const filtered = leaderboardData
+        .filter(u => pointsMap[u.id] > 0)
+        .map(u => ({ ...u, greenPoints: pointsMap[u.id] || 0, totalCO2Saved: co2Map[u.id] || 0 }))
+        .sort((a, b) => b.greenPoints - a.greenPoints);
+
+      document.getElementById('lb-loading').style.display = 'none';
+      renderLeaderboard(filtered.length ? filtered : leaderboardData);
+    } catch(e) {
+      document.getElementById('lb-loading').style.display = 'none';
+      renderLeaderboard(leaderboardData);
+    }
+  };
+
+  window.refreshLeaderboard = () => {
+    const btn = document.getElementById('refresh-btn');
+    btn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Refreshing...';
+    btn.disabled = true;
+    loadLeaderboard();
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+      btn.disabled = false;
+      showToast('Updated!', 'Leaderboard is now up to date', 'success', 2000);
+    }, 1500);
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – EcoPlay 🌍</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌱</div>
+      <span class="gradient-text">EcoPlay</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="features.html"><i class="fas fa-star"></i> Features</a></li>
+      <li><a href="track.html"><i class="fas fa-map-marker-alt"></i> Track</a></li>
+      <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleThemeBtn()" id="theme-btn">🌙</button>
+      <a href="auth.html" class="btn btn-primary btn-sm hidden" id="navbar-login"><i class="fas fa-leaf"></i> Get Started</a>
+      <div class="user-badge hidden" id="navbar-user"></div>
+      <button class="btn btn-sm btn-danger hidden" id="navbar-logout" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i></button>
+      <button class="hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+</div>
+
+<!-- Hero -->
+<div class="page-header" style="padding-bottom:80px">
+  <div class="container">
+    <span class="pill pill-green mb-3">ℹ️ Our Story</span>
+    <h1>About <span class="gradient-text">EcoPlay</span></h1>
+    <p>A mission to make sustainability addictive, accessible, and measurably impactful for everyone.</p>
+  </div>
+</div>
+
+<!-- Problem & Solution -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:72px">
+      <div class="card reveal" style="padding:32px;border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.03)">
+        <div style="font-size:2.5rem;margin-bottom:14px">😔</div>
+        <h2 style="font-size:1.4rem;font-weight:900;color:#ef4444;margin-bottom:16px">The Problem</h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:14px">Sustainability tools today have a <strong style="color:var(--text-primary)">fundamental engagement problem</strong>. They're complex, boring, and don't reward users for real change. Results:</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span>❌</span> No feedback loop — users don't see their real impact</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span>❌</span> Manual input is easily faked — no verification</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span>❌</span> No gamification — habits don't stick</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span>❌</span> Isolated experience — no community or competition</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span>❌</span> Complex calculations — people don't understand their impact</li>
+        </ul>
+      </div>
+      <div class="card reveal delay-1" style="padding:32px;border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.03)">
+        <div style="font-size:2.5rem;margin-bottom:14px">✨</div>
+        <h2 style="font-size:1.4rem;font-weight:900;color:var(--primary);margin-bottom:16px">Our Solution</h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:14px">EcoPlay reimagines sustainability as an <strong style="color:var(--text-primary)">engaging, verified, and rewarding experience</strong> using game mechanics and real technology:</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> GPS & QR verification — no fake actions rewarded</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> Real CO₂ calculations with scientific constants</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> Duolingo-style streaks, badges, and levels</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> Global leaderboard and community challenges</li>
+          <li style="display:flex;gap:10px;font-size:0.875rem;color:var(--text-muted)"><span style="color:var(--primary)">✅</span> AI assistant that translates data into insight</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mission, Vision, Values -->
+    <div class="section-header">
+      <span class="pill pill-blue mb-2">🎯 Purpose</span>
+      <h2 class="section-title">Mission, Vision & Values</h2>
+    </div>
+    <div class="grid grid-3" style="margin-bottom:72px">
+      <div class="card reveal" style="text-align:center;padding:32px">
+        <div style="font-size:2.5rem;margin-bottom:14px">🎯</div>
+        <h3 style="font-size:1.1rem;margin-bottom:12px">Mission</h3>
+        <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.8">Make sustainable living so engaging and rewarding that it becomes the natural default for urban youth and college students worldwide.</p>
+      </div>
+      <div class="card reveal delay-1" style="text-align:center;padding:32px">
+        <div style="font-size:2.5rem;margin-bottom:14px">🌍</div>
+        <h3 style="font-size:1.1rem;margin-bottom:12px">Vision</h3>
+        <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.8">A global eco-community of verified action-takers — where every verified green action contributes to measurable, real-world environmental impact.</p>
+      </div>
+      <div class="card reveal delay-2" style="text-align:center;padding:32px">
+        <div style="font-size:2.5rem;margin-bottom:14px">💚</div>
+        <h3 style="font-size:1.1rem;margin-bottom:12px">Values</h3>
+        <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.8">Transparency in CO₂ calculations. Integrity through verification. Joy through gamification. Community through competition. Science over guesswork.</p>
+      </div>
+    </div>
+
+    <!-- Impact Numbers -->
+    <div class="section-header">
+      <span class="pill pill-green mb-2">📈 Impact</span>
+      <h2 class="section-title">Why This <span class="gradient-text">Matters</span></h2>
+    </div>
+    <div class="grid grid-4" style="margin-bottom:72px">
+      <div class="stat-card card reveal">
+        <span class="stat-icon">🌡️</span>
+        <span class="stat-number gradient-text">1.5°C</span>
+        <span class="stat-label">Climate target above pre-industrial</span>
+      </div>
+      <div class="stat-card card reveal delay-1">
+        <span class="stat-icon">💨</span>
+        <span class="stat-number" style="color:var(--danger)">7-10T</span>
+        <span class="stat-label">Avg kg CO₂ per person per year</span>
+      </div>
+      <div class="stat-card card reveal delay-2">
+        <span class="stat-icon">🎯</span>
+        <span class="stat-number" style="color:var(--secondary)">2T</span>
+        <span class="stat-label">Target to limit warming by 2050</span>
+      </div>
+      <div class="stat-card card reveal delay-3">
+        <span class="stat-icon">🌱</span>
+        <span class="stat-number" style="color:var(--primary)">80%</span>
+        <span class="stat-label">Of CO₂ reductions possible through behavior change</span>
+      </div>
+    </div>
+
+    <!-- How we're different -->
+    <div style="background:linear-gradient(135deg,rgba(34,197,94,0.06),rgba(14,165,233,0.06));border:1px solid var(--border);border-radius:var(--radius-xl);padding:48px 40px" class="reveal">
+      <div class="section-header" style="margin-bottom:40px">
+        <span class="pill pill-green mb-2">🔬 Our Approach</span>
+        <h2 class="section-title">Science-First, <span class="gradient-text">Gamification-Powered</span></h2>
+        <p class="section-subtitle">Every CO₂ value comes from verified sources. Every point reflects real environmental impact.</p>
+      </div>
+      <div class="grid grid-3">
+        <div style="text-align:center">
+          <div style="font-size:2rem;margin-bottom:10px">📐</div>
+          <h4 style="margin-bottom:8px;font-size:0.95rem">Real Emission Factors</h4>
+          <p style="font-size:0.82rem;color:var(--text-muted)">IPCC, EPA, DEFRA, and EEA sourced constants for all CO₂ calculations</p>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:2rem;margin-bottom:10px">🔐</div>
+          <h4 style="margin-bottom:8px;font-size:0.95rem">Verified Activities</h4>
+          <p style="font-size:0.82rem;color:var(--text-muted)">GPS + speed validation + QR scanning = no gaming the system</p>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:2rem;margin-bottom:10px">🎮</div>
+          <h4 style="margin-bottom:8px;font-size:0.95rem">Psychology of Habit</h4>
+          <p style="font-size:0.82rem;color:var(--text-muted)">Variable reward schedules, social proof, and streak mechanics drive daily engagement</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <span class="pill pill-blue mb-2">🗺️ Roadmap</span>
+      <h2 class="section-title">What's <span class="gradient-text">Coming Next</span></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:700px;margin:0 auto">
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex-shrink:0;width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:0.9rem">✓</div>
+        <div class="card" style="flex:1;padding:18px 20px">
+          <div class="pill pill-green mb-1" style="font-size:0.7rem">COMPLETED</div>
+          <div style="font-weight:700;margin-bottom:4px">GPS Tracking + QR Verification + AI Chatbot</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Core platform with activity logging, CO₂ calculations, leaderboard</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex-shrink:0;width:40px;height:40px;background:rgba(14,165,233,0.2);border:2px solid var(--secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--secondary);font-size:0.9rem">2</div>
+        <div class="card" style="flex:1;padding:18px 20px">
+          <div class="pill pill-blue mb-1" style="font-size:0.7rem">Q2 2024</div>
+          <div style="font-weight:700;margin-bottom:4px">🎤 Voice Input + 📸 Image Proof Verification</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Web Speech API for voice activity logging. Image upload for activity proof.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex-shrink:0;width:40px;height:40px;background:rgba(245,158,11,0.2);border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:0.9rem">3</div>
+        <div class="card" style="flex:1;padding:18px 20px">
+          <div class="pill pill-amber mb-1" style="font-size:0.7rem">Q3 2024</div>
+          <div style="font-weight:700;margin-bottom:4px">🏙️ Community Challenges + 🌍 City Competitions</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Team-based challenges, city-vs-city leaderboards, corporate eco-programs</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex-shrink:0;width:40px;height:40px;background:rgba(168,85,247,0.2);border:2px solid #a855f7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#a855f7;font-size:0.9rem">4</div>
+        <div class="card" style="flex:1;padding:18px 20px">
+          <div class="pill" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3);color:#a855f7;font-size:0.7rem;margin-bottom:4px;display:inline-flex;padding:3px 10px;border-radius:100px">Q4 2024</div>
+          <div style="font-weight:700;margin-bottom:4px">🎁 Real Rewards + 🌳 Tree Planting Integration</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Redeem points for real tree planting, eco-product discounts, and exclusive merch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm">
+  <div class="container">
+    <div style="text-align:center;padding:48px 24px" class="reveal">
+      <h2 style="font-size:1.8rem;font-weight:900;margin-bottom:12px">Join the <span class="gradient-text">EcoPlay Movement</span></h2>
+      <p style="color:var(--text-muted);max-width:500px;margin:0 auto 24px">Be part of a community that's making sustainability real, measurable, and fun. Together, we can make a difference.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="auth.html" class="btn btn-primary btn-lg"><i class="fas fa-leaf"></i> Get Started Free</a>
+        <a href="contact.html" class="btn btn-secondary btn-lg"><i class="fas fa-envelope"></i> Contact Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:32px 0;border-top:1px solid var(--border);background:var(--bg-secondary)">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2024 EcoPlay by Team DharaSetu 🌱</span>
+      <div style="display:flex;gap:20px">
+        <a href="index.html" style="color:var(--text-muted);font-size:0.82rem">Home</a>
+        <a href="features.html" style="color:var(--text-muted);font-size:0.82rem">Features</a>
+        <a href="contact.html" style="color:var(--text-muted);font-size:0.82rem">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+<script type="module">
+  import { initTheme, toggleTheme, initScrollReveal, updateNavbarAuth } from './js/app.js';
+  import { onAuthChange, signOutUser } from './js/db.js';
+  window.currentTheme = initTheme();
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) themeBtn.textContent = window.currentTheme === 'dark' ? '🌙' : '☀️';
+  window.toggleThemeBtn = () => { const t = toggleTheme(); themeBtn.textContent = t === 'dark' ? '🌙' : '☀️'; };
+  window.handleLogout = async () => signOutUser();
+  window.toggleMobileNav = () => document.getElementById('mobile-nav').classList.toggle('open');
+  onAuthChange(user => updateNavbarAuth(user));
+  document.addEventListener('DOMContentLoaded', () => setTimeout(initScrollReveal, 100));
+  window.addEventListener('scroll', initScrollReveal);
+</script>
+</body>
+</html>

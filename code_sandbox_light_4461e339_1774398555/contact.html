@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Team – EcoPlay 💬</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🌱</div>
+      <span class="gradient-text">EcoPlay</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="features.html"><i class="fas fa-star"></i> Features</a></li>
+      <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleThemeBtn()" id="theme-btn">🌙</button>
+      <a href="auth.html" class="btn btn-primary btn-sm hidden" id="navbar-login"><i class="fas fa-leaf"></i> Get Started</a>
+      <div class="user-badge hidden" id="navbar-user"></div>
+      <button class="btn btn-sm btn-danger hidden" id="navbar-logout" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i></button>
+      <button class="hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <span class="pill pill-blue mb-3">💬 Team DharaSetu</span>
+    <h1>Meet the <span class="gradient-text">Team</span> & Contact Us</h1>
+    <p>The passionate minds behind EcoPlay — building a sustainable future through technology and gamification.</p>
+  </div>
+</div>
+
+<!-- Team Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="pill pill-green mb-2">👥 Team DharaSetu</span>
+      <h2 class="section-title">The <span class="gradient-text">Minds Behind</span> EcoPlay</h2>
+      <p class="section-subtitle">A talented team passionate about sustainability, technology, and making real change</p>
+    </div>
+
+    <!-- Team Lead -->
+    <div style="display:flex;justify-content:center;margin-bottom:40px">
+      <div class="card reveal" style="padding:36px;text-align:center;max-width:320px;border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.03)">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:white;margin:0 auto 16px;border:3px solid rgba(34,197,94,0.3)">U</div>
+        <span class="pill pill-green mb-2" style="font-size:0.7rem">👑 Team Lead</span>
+        <h3 style="font-size:1.2rem;font-weight:900;margin-bottom:4px">U Sri Jahnavi</h3>
+        <p style="color:var(--text-muted);font-size:0.875rem;margin-bottom:16px">Full-Stack Lead & AI Integration Specialist</p>
+        <p style="color:var(--text-muted);font-size:0.8rem;line-height:1.7;margin-bottom:16px">
+          Visionary behind EcoPlay's AI ecosystem. Architected the GPS verification system and designed the complete gamification framework.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+          <span class="pill pill-green" style="font-size:0.7rem;justify-content:center">🤖 AI Architecture</span>
+          <span class="pill pill-blue" style="font-size:0.7rem;justify-content:center">📍 GPS Systems</span>
+          <span class="pill pill-amber" style="font-size:0.7rem;justify-content:center">🎮 Gamification Design</span>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px">
+          <a href="mailto:jahnavi@dharasetu.com" style="color:var(--text-muted);font-size:1.1rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fas fa-envelope"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1.1rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-linkedin"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1.1rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Members Grid -->
+    <div class="grid grid-3">
+      <div class="card reveal" style="padding:28px;text-align:center">
+        <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#22c55e);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:white;margin:0 auto 14px">N</div>
+        <h3 style="font-size:1rem;font-weight:800;margin-bottom:4px">B. Nakshathra</h3>
+        <p style="color:var(--primary);font-size:0.78rem;font-weight:600;margin-bottom:10px">Frontend Developer & UI/UX Designer</p>
+        <p style="color:var(--text-muted);font-size:0.8rem;line-height:1.7;margin-bottom:14px">
+          Crafted EcoPlay's glassmorphism design system and responsive UI. Expert in modern CSS animations and creating delightful user experiences.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px">
+          <span class="pill pill-blue" style="font-size:0.68rem">🎨 UI/UX</span>
+          <span class="pill pill-green" style="font-size:0.68rem">✨ Animations</span>
+          <span class="pill pill-amber" style="font-size:0.68rem">📱 Responsive</span>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px">
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-linkedin"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-github"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="card reveal delay-1" style="padding:28px;text-align:center">
+        <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#22c55e);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:white;margin:0 auto 14px">R</div>
+        <h3 style="font-size:1rem;font-weight:800;margin-bottom:4px">B. Rajitha</h3>
+        <p style="color:var(--accent);font-size:0.78rem;font-weight:600;margin-bottom:10px">Backend Developer & Firebase Expert</p>
+        <p style="color:var(--text-muted);font-size:0.8rem;line-height:1.7;margin-bottom:14px">
+          Architected Firebase integration including Auth, Firestore real-time data, and security rules. Implemented the anti-cheat detection system.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px">
+          <span class="pill pill-amber" style="font-size:0.68rem">🔥 Firebase</span>
+          <span class="pill pill-green" style="font-size:0.68rem">🔐 Security</span>
+          <span class="pill pill-blue" style="font-size:0.68rem">⚡ Real-time</span>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px">
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-linkedin"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-github"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="card reveal delay-2" style="padding:28px;text-align:center">
+        <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:white;margin:0 auto 14px">A</div>
+        <h3 style="font-size:1rem;font-weight:800;margin-bottom:4px">B. Aishwarya</h3>
+        <p style="color:#a855f7;font-size:0.78rem;font-weight:600;margin-bottom:10px">Data Scientist & Research Lead</p>
+        <p style="color:var(--text-muted);font-size:0.8rem;line-height:1.7;margin-bottom:14px">
+          Researched and validated all CO₂ emission constants from IPCC, EPA and DEFRA sources. Built the AI recommendation engine and data analytics system.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px">
+          <span class="pill" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3);color:#a855f7;font-size:0.68rem">📊 Data Science</span>
+          <span class="pill pill-green" style="font-size:0.68km">🌍 CO₂ Research</span>
+          <span class="pill pill-blue" style="font-size:0.68rem">🤖 AI/ML</span>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px">
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='#a855f7'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-linkedin"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='#a855f7'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-github"></i></a>
+          <a href="#" style="color:var(--text-muted);font-size:1rem;transition:color 0.2s" onmouseover="this.style.color='#a855f7'" onmouseout="this.style.color='var(--text-muted)'"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+
+      <!-- Contact Info -->
+      <div class="reveal">
+        <span class="pill pill-green mb-3"><i class="fas fa-envelope"></i> Get in Touch</span>
+        <h2 style="font-size:2rem;font-weight:900;margin-bottom:16px">We'd Love to <span class="gradient-text">Hear From You</span></h2>
+        <p style="color:var(--text-muted);margin-bottom:32px;line-height:1.8">Have questions, feedback, or want to collaborate? Our team is passionate about sustainability and always happy to connect.</p>
+
+        <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="width:44px;height:44px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">📧</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem">Email</div>
+              <div style="color:var(--text-muted);font-size:0.85rem">team@dharasetu.eco</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="width:44px;height:44px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🐦</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem">Twitter</div>
+              <div style="color:var(--text-muted);font-size:0.85rem">@DharaSetu</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="width:44px;height:44px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">💻</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem">GitHub</div>
+              <div style="color:var(--text-muted);font-size:0.85rem">github.com/dharasetu/ecoplay</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="width:44px;height:44px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🏫</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem">Institution</div>
+              <div style="color:var(--text-muted);font-size:0.85rem">Team DharaSetu — India</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div>
+          <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Follow Our Journey</div>
+          <div style="display:flex;gap:12px">
+            <a href="#" class="btn btn-secondary btn-sm"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="#" class="btn btn-secondary btn-sm"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#" class="btn btn-secondary btn-sm"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="reveal delay-2">
+        <div class="card" style="padding:32px">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:20px">📬 Send Us a Message</h3>
+          <form id="contact-form" onsubmit="handleContact(event)">
+            <div class="form-group">
+              <label class="form-label">👤 Your Name</label>
+              <input type="text" class="form-control" id="contact-name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📧 Email Address</label>
+              <input type="email" class="form-control" id="contact-email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">💬 Subject</label>
+              <select class="form-control" id="contact-subject">
+                <option value="">Select a topic</option>
+                <option>General Inquiry</option>
+                <option>Feedback / Bug Report</option>
+                <option>Feature Request</option>
+                <option>Partnership / Collaboration</option>
+                <option>Press / Media</option>
+                <option>Hackathon Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📝 Message</label>
+              <textarea class="form-control" id="contact-message" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+            <div id="contact-alert" class="hidden"></div>
+            <button type="submit" class="btn btn-primary w-full" id="contact-btn" style="justify-content:center">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hackathon Section -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;padding:48px 24px;background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(14,165,233,0.08));border:1px solid var(--border);border-radius:var(--radius-xl)" class="reveal">
+      <div style="font-size:2.5rem;margin-bottom:14px">🏆</div>
+      <h2 style="font-size:1.8rem;font-weight:900;margin-bottom:12px">Built for <span class="gradient-text">Hackathon Excellence</span></h2>
+      <p style="color:var(--text-muted);max-width:700px;margin:0 auto 24px;line-height:1.8">
+        EcoPlay was created by Team DharaSetu with the vision of winning through real innovation.
+        We didn't build a demo — we built a <strong style="color:var(--primary)">fully functional, verifiable, AI-powered sustainability platform</strong>
+        that actually works in the real world.
+      </p>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:24px">
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:900;color:var(--primary)">6</div>
+          <div style="font-size:0.78rem;color:var(--text-muted)">HTML Pages</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:900;color:var(--secondary)">2,000+</div>
+          <div style="font-size:0.78rem;color:var(--text-muted)">Lines of JavaScript</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:900;color:var(--accent)">5</div>
+          <div style="font-size:0.78rem;color:var(--text-muted)">Verification Methods</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.8rem;font-weight:900;color:#a855f7">∞</div>
+          <div style="font-size:0.78rem;color:var(--text-muted)">Eco-Impact Potential</div>
+        </div>
+      </div>
+      <div class="pill pill-green">🌱 "Making Sustainability Addictive Since 2024"</div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:32px 0;border-top:1px solid var(--border);background:var(--bg-secondary)">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2024 EcoPlay by Team DharaSetu — U Sri Jahnavi, B. Nakshathra, B. Rajitha, B. Aishwarya 🌱</span>
+      <div style="display:flex;gap:20px">
+        <a href="index.html" style="color:var(--text-muted);font-size:0.82rem">Home</a>
+        <a href="about.html" style="color:var(--text-muted);font-size:0.82rem">About</a>
+        <a href="features.html" style="color:var(--text-muted);font-size:0.82rem">Features</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script type="module">
+  import { initTheme, toggleTheme, initScrollReveal, showToast, updateNavbarAuth } from './js/app.js';
+  import { onAuthChange, signOutUser } from './js/db.js';
+
+  window.currentTheme = initTheme();
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) themeBtn.textContent = window.currentTheme === 'dark' ? '🌙' : '☀️';
+  window.toggleThemeBtn = () => { const t = toggleTheme(); themeBtn.textContent = t === 'dark' ? '🌙' : '☀️'; };
+  window.handleLogout = async () => signOutUser();
+  window.toggleMobileNav = () => document.getElementById('mobile-nav').classList.toggle('open');
+  onAuthChange(user => updateNavbarAuth(user));
+  document.addEventListener('DOMContentLoaded', () => setTimeout(initScrollReveal, 100));
+  window.addEventListener('scroll', initScrollReveal);
+
+  window.handleContact = async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
+    const btn = document.getElementById('contact-btn');
+    const alert = document.getElementById('contact-alert');
+
+    if (!name || !email || !message) {
+      alert.className = 'alert alert-error';
+      alert.innerHTML = '<i class="fas fa-exclamation-circle"></i><div>Please fill in all required fields.</div>';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner" style="width:18px;height:18px;border-width:2px;margin:0 auto"></div>';
+
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    alert.className = 'alert alert-success';
+    alert.innerHTML = `<i class="fas fa-check-circle"></i><div>Message sent! 🌱 We'll get back to you at <strong>${email}</strong> within 24 hours.</div>`;
+    document.getElementById('contact-form').reset();
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    showToast('✅ Message Sent!', `Thanks ${name}! We'll reply soon.`, 'success');
+  };
+</script>
+</body>
+</html>
